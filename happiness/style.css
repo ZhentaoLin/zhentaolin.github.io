@@ -1,0 +1,106 @@
+/* --sky and --ink come from the programme that is on now (see SLOTS in schedule.js). */
+:root { --sky: #ffd84a; --ink: #261a00; color-scheme: light; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--sky); color: var(--ink);
+  font: 16px/1.5 Figtree, "Avenir Next", system-ui, sans-serif;
+  transition: background-color 1.5s, color 1.5s; overflow-x: clip;
+}
+h1, h2, h3, button { font-family: Gabarito, "Avenir Next", system-ui, sans-serif; }
+h1, h2, h3, p, ol { margin: 0; }
+a { color: inherit; }
+header, main > section, footer { width: min(100% - 40px, 1240px); margin-inline: auto; }
+
+header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-block: 20px 14px; }
+h1 { font-size: 28px; font-weight: 800; line-height: 1.05; letter-spacing: -.01em; }
+#clock { font: 700 20px/1 Gabarito, system-ui, sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+button {
+  min-height: 44px; padding: 8px 18px; border: 2px solid currentColor; border-radius: 999px;
+  background: transparent; color: inherit; font-size: 17px; font-weight: 700; line-height: 1.1; cursor: pointer;
+}
+button.main, #tabs [aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--sky); }
+button:hover { text-decoration: underline; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+/* The screen, with what is on beside it. Nothing is ever drawn on top of the player. */
+#stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); grid-template-rows: auto 1fr; gap: 24px 32px; }
+#screen { grid-row: 1 / 3; background: #000; border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 9; min-height: 200px; align-self: start; }
+#screen iframe, #player { display: block; width: 100%; height: 100%; border: 0; }
+#state { font-weight: 700; }
+#title { font-size: clamp(25px, 2.5vw, 34px); font-weight: 800; line-height: 1.08; margin-block: 6px 8px; text-wrap: balance; overflow-wrap: anywhere; }
+#who { font-weight: 600; }
+#bar { height: 8px; border-radius: 9px; margin-top: 14px; background: color-mix(in srgb, var(--ink) 20%, transparent); overflow: hidden; }
+#bar i { display: block; height: 100%; width: 0; background: var(--ink); }
+#times { margin-top: 6px; font-size: 15px; font-variant-numeric: tabular-nums; }
+#buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+#notice:not(:empty) { margin-top: 12px; font-weight: 600; }
+#next h3 { font-size: 19px; line-height: 1.2; }
+#upnext { list-style: none; padding: 0; margin-top: 6px; }
+#upnext li { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 10px; padding-block: 5px; line-height: 1.3; }
+time { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Filling the screen keeps the player clear and puts one line of what's on under it. */
+#stage:fullscreen { display: flex; flex-direction: column; gap: 0; background: var(--sky); color: var(--ink); width: 100%; }
+#stage:fullscreen #screen { flex: 1; width: 100%; aspect-ratio: auto; align-self: stretch; border-radius: 0; }
+#stage:fullscreen #now { display: flex; align-items: center; gap: 8px 24px; padding: 12px 24px; }
+#stage:fullscreen #title { font-size: 24px; margin: 0; flex: 0 1 auto; }
+#stage:fullscreen #who { flex: 1; }
+#stage:fullscreen #buttons { margin: 0; flex-wrap: nowrap; }
+#stage:fullscreen :is(#bar, #times, #next, #restart, #notice:empty) { display: none; }
+
+/* The day as a band of sky, with the sun or moon where we are now. */
+#day { padding-block: 40px 0; position: relative; }
+#strip { display: flex; height: 54px; border-radius: 14px; border: 2px solid var(--ink); position: relative; }
+#strip button { min-height: 0; height: 100%; padding: 0; border: 0; border-radius: 0; flex: 1 1 0; }
+#strip button:first-child { border-radius: 11px 0 0 11px; }
+#strip button:nth-last-child(2) { border-radius: 0 11px 11px 0; }
+#strip button:hover { filter: brightness(1.08); }
+#strip b { position: absolute; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: #ff4f1f; border: 3px solid #fff; pointer-events: none; }
+#strip b.moon { background: #fff7d6; border-color: #151c45; }
+#hours { position: relative; height: 26px; font-size: 14px; font-weight: 600; }
+#hours span { position: absolute; top: 5px; transform: translateX(-50%); white-space: nowrap; }
+#hours span:first-child { transform: none; }
+
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-block: 36px 16px; }
+.head h2 { font-size: 34px; font-weight: 800; line-height: 1.05; }
+#tabs { display: flex; gap: 8px; }
+#earlier { margin-bottom: 16px; }
+#slots { display: grid; gap: 16px; }
+.slot { background: var(--s); color: var(--i); border-radius: 14px; padding: 20px 22px 10px; display: grid; grid-template-columns: minmax(200px, 280px) minmax(0, 1fr); gap: 4px 32px; box-shadow: 0 0 0 2px color-mix(in srgb, var(--ink) 22%, transparent); scroll-margin-top: 16px; }
+.slot h3 { font-size: 24px; font-weight: 800; line-height: 1.1; margin-block: 4px 6px; }
+.slot ol { list-style: none; padding: 0; }
+.slot li + li { border-top: 1px solid color-mix(in srgb, var(--i) 28%, transparent); }
+.row { display: grid; grid-template-columns: 78px minmax(0, 1fr) auto; gap: 2px 12px; width: 100%; text-align: left; border: 0; border-radius: 8px; padding: 10px 8px; margin-inline: -8px; width: calc(100% + 16px); font: 400 16px/1.35 Figtree, system-ui, sans-serif; }
+.row:hover { text-decoration: none; background: color-mix(in srgb, var(--i) 9%, transparent); }
+.row:focus-visible { outline-color: var(--i); }
+.row strong { font-weight: 700; display: block; overflow-wrap: anywhere; }
+.row .len { white-space: nowrap; font-size: 15px; }
+.row[aria-current] { background: var(--i); color: var(--s); }
+.row.past { opacity: .72; }
+
+footer { padding-block: 40px 48px; font-size: 15px; display: grid; gap: 10px; }
+footer p { max-width: 78ch; }
+
+@media (max-width: 860px) {
+  header, main > section, footer { width: calc(100% - 32px); }
+  #stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 16px; }
+  #screen { grid-row: auto; }
+  .slot { grid-template-columns: minmax(0, 1fr); padding: 18px 18px 8px; }
+}
+/* On a phone the player runs edge to edge and stays in view while you read the guide. */
+@media (max-width: 600px) and (orientation: portrait) {
+  h1 { font-size: 24px; }
+  main > #stage { display: contents; }
+  #screen { position: sticky; top: 0; z-index: 2; border-radius: 0; width: 100%; }
+  #now, #next { width: calc(100% - 32px); margin: 16px auto 0; }
+  #stage:fullscreen { display: flex; }
+  #day { padding-top: 28px; }
+  #strip { height: 44px; }
+  .slot { scroll-margin-top: 62vw; }
+  .row { grid-template-columns: 70px minmax(0, 1fr); }
+  .row .len { grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } body { transition: none; } }
