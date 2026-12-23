@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- YouTube's player refuses to run (error 153) if the page hides where it is embedded. -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Happiness channel</title>
+<meta name="description" content="A round-the-clock channel about happiness: The Happiness Lab, talks, experiments, interviews and new research, on a daily schedule.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffd84a'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23ff5a2b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800&family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Happiness channel</h1>
+  <p id="clock"></p>
+</header>
+
+<main>
+  <section id="stage" aria-label="On now">
+    <div id="screen"><div id="player"></div></div>
+    <div id="now">
+      <p id="state"></p>
+      <h2 id="title">Tuning in</h2>
+      <p id="who"></p>
+      <div id="bar" role="progressbar" aria-label="How far into this programme we are" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+      <p id="times"></p>
+      <div id="buttons">
+        <button id="sound" class="main" type="button">Turn on sound</button>
+        <button id="live" class="main" type="button" hidden>Back to what’s on now</button>
+        <button id="restart" type="button">Start from the beginning</button>
+        <button id="big" type="button">Fill the screen</button>
+      </div>
+      <p id="notice" role="status"></p>
+    </div>
+    <div id="next">
+      <h3>Up next</h3>
+      <ol id="upnext"></ol>
+    </div>
+  </section>
+
+  <section id="day" aria-label="The day at a glance">
+    <div id="strip"></div>
+    <div id="hours" aria-hidden="true"></div>
+  </section>
+
+  <section id="guide" aria-labelledby="guide-h">
+    <div class="head">
+      <h2 id="guide-h">What’s on</h2>
+      <div id="tabs" role="group" aria-label="Choose a day">
+        <button type="button" data-day="0" aria-pressed="true">Today</button>
+        <button type="button" data-day="1" aria-pressed="false">Tomorrow</button>
+      </div>
+    </div>
+    <button id="earlier" type="button">Show earlier today</button>
+    <div id="slots"></div>
+  </section>
+</main>
+
+<footer>
+  <p>This is an unofficial page made by a fan. It isn’t connected to The Happiness Lab, TED, YouTube or anyone else whose videos it shows. Each video belongs to its maker and plays from their own YouTube channel. TED and TEDx talks also live at <a href="https://www.ted.com/talks">TED.com</a>.</p>
+  <p>Videos play through YouTube, so <a href="https://www.youtube.com/t/terms">YouTube’s terms</a> and <a href="https://policies.google.com/privacy">Google’s privacy policy</a> apply while you watch.</p>
+</footer>
+
+<script src="videos.js"></script>
+<script src="schedule.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
